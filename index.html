@@ -27,6 +27,7 @@
                         'float': 'float 6s ease-in-out infinite',
                         'pulse-glow': 'pulseGlow 4s ease-in-out infinite',
                         'shimmer': 'shimmer 2.5s infinite linear',
+                        'marquee': 'marqueeScroll 22s linear infinite',
                     },
                     keyframes: {
                         float: {
@@ -41,6 +42,10 @@
                             '0%': { backgroundPosition: '-200% 0' },
                             '100%': { backgroundPosition: '200% 0' },
                         },
+                        marqueeScroll: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        }
                     }
                 }
             }
@@ -123,17 +128,8 @@
             width: 100%;
         }
 
-        /* One-by-One Brand Logo Loop */
-        @keyframes singleBrandLoop {
-            0% { transform: translateX(0%); }
-            100% { transform: translateX(-50%); }
-        }
-        .brand-loop-track {
-            display: flex;
-            width: max-content;
-            animation: singleBrandLoop 12s linear infinite;
-        }
-        .brand-loop-wrapper:hover .brand-loop-track {
+        /* Moving Brand / Creator Strip */
+        .marquee-wrapper:hover .marquee-track {
             animation-play-state: paused;
         }
     </style>
@@ -603,7 +599,7 @@
     <section id="testimonials" class="py-24 bg-white dark:bg-[#121216] border-t border-b border-zinc-200 dark:border-zinc-800/60">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-            <!-- One-by-One Brand Logo Loop Strip (Above Reviews) -->
+            <!-- Moving Brands, Industries, YouTubers & Pages Strip (Above Reviews) -->
             <div class="mb-20 reveal">
                 <div class="text-center mb-8">
                     <span class="text-fiverr text-xs font-bold uppercase tracking-widest bg-fiverr/10 px-3.5 py-1.5 rounded-full border border-fiverr/20">Trusted Collaborations</span>
@@ -612,30 +608,34 @@
                     </h3>
                 </div>
 
-                <div class="brand-loop-wrapper max-w-xs mx-auto relative overflow-hidden py-3 rounded-2xl bg-zinc-50 dark:bg-[#18181b]/70 border border-zinc-200 dark:border-zinc-800">
-                    <div class="brand-loop-track">
+                <div class="marquee-wrapper relative overflow-hidden py-4 rounded-2xl bg-zinc-50 dark:bg-[#18181b]/70 border border-zinc-200 dark:border-zinc-800">
+                    <!-- Left & Right Fade Edges -->
+                    <div class="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-zinc-50 dark:from-[#18181b] to-transparent z-10"></div>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-zinc-50 dark:from-[#18181b] to-transparent z-10"></div>
+
+                    <div class="marquee-track flex w-max gap-5 animate-marquee">
                         <!-- Group 1 -->
-                        <div class="flex items-center shrink-0">
-                            <div class="w-80 flex items-center justify-center px-6 py-4 shrink-0">
+                        <div class="flex items-center gap-5 shrink-0">
+                            <div class="flex items-center justify-center px-8 py-5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm shrink-0">
                                 <img src="brand1.png" alt="Brand 1" class="h-12 w-auto object-contain">
                             </div>
-                            <div class="w-80 flex items-center justify-center px-6 py-4 shrink-0">
+                            <div class="flex items-center justify-center px-8 py-5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm shrink-0">
                                 <img src="brand2.png" alt="Brand 2" class="h-12 w-auto object-contain">
                             </div>
-                            <div class="w-80 flex items-center justify-center px-6 py-4 shrink-0">
+                            <div class="flex items-center justify-center px-8 py-5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm shrink-0">
                                 <img src="brand3.png" alt="Brand 3" class="h-12 w-auto object-contain">
                             </div>
                         </div>
 
-                        <!-- Group 2 (Duplicate for Seamless One-by-One Loop) -->
-                        <div class="flex items-center shrink-0" aria-hidden="true">
-                            <div class="w-80 flex items-center justify-center px-6 py-4 shrink-0">
+                        <!-- Group 2 (Duplicate for Seamless Loop) -->
+                        <div class="flex items-center gap-5 shrink-0" aria-hidden="true">
+                            <div class="flex items-center justify-center px-8 py-5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm shrink-0">
                                 <img src="brand1.png" alt="Brand 1" class="h-12 w-auto object-contain">
                             </div>
-                            <div class="w-80 flex items-center justify-center px-6 py-4 shrink-0">
+                            <div class="flex items-center justify-center px-8 py-5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm shrink-0">
                                 <img src="brand2.png" alt="Brand 2" class="h-12 w-auto object-contain">
                             </div>
-                            <div class="w-80 flex items-center justify-center px-6 py-4 shrink-0">
+                            <div class="flex items-center justify-center px-8 py-5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm shrink-0">
                                 <img src="brand3.png" alt="Brand 3" class="h-12 w-auto object-contain">
                             </div>
                         </div>
