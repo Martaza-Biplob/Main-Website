@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tosrec Studios - Professional Video Editing Agency</title>
     <!-- Favicon / Browser Tab Icon -->
-<link rel="icon" type="image/jpeg" href="thelogo.png">
+    <link rel="icon" type="image/jpeg" href="thelogo.png">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -27,6 +27,7 @@
                         'float': 'float 6s ease-in-out infinite',
                         'pulse-glow': 'pulseGlow 4s ease-in-out infinite',
                         'shimmer': 'shimmer 2.5s infinite linear',
+                        'marquee': 'marqueeScroll 28s linear infinite',
                     },
                     keyframes: {
                         float: {
@@ -40,6 +41,10 @@
                         shimmer: {
                             '0%': { backgroundPosition: '-200% 0' },
                             '100%': { backgroundPosition: '200% 0' },
+                        },
+                        marqueeScroll: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
                         }
                     }
                 }
@@ -123,10 +128,9 @@
             width: 100%;
         }
 
-        /* Skill Bar Fill Animation */
-        .skill-bar {
-            width: 0;
-            transition: width 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+        /* Moving Brand / Creator Strip */
+        .marquee-wrapper:hover .marquee-track {
+            animation-play-state: paused;
         }
     </style>
 </head>
@@ -135,17 +139,17 @@
     <!-- Header Navigation -->
     <header class="sticky top-0 z-50 bg-white/80 dark:bg-[#0e0e10]/80 backdrop-blur-xl border-b border-zinc-200 dark:border-zinc-800/80 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <!-- Brand Logo -->
-         <!-- Brand Logo with Image -->
-<a href="#" class="flex items-center gap-3 group">
-    <div class="w-10 h-10 rounded-xl overflow-hidden shadow-lg shadow-fiverr/25 group-hover:scale-110 transition-all duration-300 bg-zinc-900 flex items-center justify-center border border-zinc-700/60">
-        <img src="thelogo.png" alt="Tosrec Studios Logo" class="w-full h-full object-cover">
-    </div>
-    <div>
-        <span class="text-xl font-bold tracking-tight text-zinc-900 dark:text-white">Tosrec <span class="text-fiverr">Studios</span></span>
-        <span class="block text-[10px] text-zinc-500 dark:text-zinc-400 font-semibold tracking-widest">PRO VIDEO AGENCY</span>
-    </div>
-</a>
+            <!-- Brand Logo with Image -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl overflow-hidden shadow-lg shadow-fiverr/25 group-hover:scale-110 transition-all duration-300 bg-zinc-900 flex items-center justify-center border border-zinc-700/60">
+                    <img src="thelogo.png" alt="Tosrec Studios Logo" class="w-full h-full object-cover">
+                </div>
+                <div>
+                    <span class="text-xl font-bold tracking-tight text-zinc-900 dark:text-white">Tosrec <span class="text-fiverr">Studios</span></span>
+                    <span class="block text-[10px] text-zinc-500 dark:text-zinc-400 font-semibold tracking-widest">PRO VIDEO AGENCY</span>
+                </div>
+            </a>
+
             <!-- Desktop Navigation -->
             <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
                 <a href="#services" class="nav-link text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white transition-colors">Services</a>
@@ -157,7 +161,6 @@
 
             <!-- Action CTA & Mobile Menu Toggle -->
             <div class="flex items-center gap-4">
-                <!-- Dark/Light Mode Toggle Button -->
                 <button id="theme-toggle" aria-label="Toggle theme" class="p-2 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white transition-all">
                     <i id="theme-icon" class="fas fa-sun text-amber-500 dark:text-amber-400"></i>
                 </button>
@@ -188,23 +191,16 @@
 
     <!-- Hero Section -->
     <section class="relative overflow-hidden py-20 lg:py-32 border-b border-zinc-200 dark:border-zinc-800/60 bg-gradient-to-b from-zinc-50 via-white to-zinc-50 dark:from-[#0e0e10] dark:via-[#121216] dark:to-[#0e0e10]">
-        <!-- Decorative Animated Glows -->
         <div class="absolute top-1/4 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[28rem] h-[28rem] bg-fiverr/15 rounded-full blur-[120px] pointer-events-none animate-pulse-glow"></div>
         <div class="absolute bottom-10 right-10 w-80 h-80 bg-emerald-500/10 rounded-full blur-[100px] pointer-events-none animate-pulse-glow" style="animation-delay: 2s;"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                
                 <!-- Hero Content -->
                 <div class="lg:col-span-7 space-y-6 text-center lg:text-left reveal">
-                    <!-- Fiverr Pro Seller Badge Style -->
                     <div class="inline-flex items-center gap-2.5 bg-zinc-100 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-700/60 px-4 py-2 rounded-full shadow-inner backdrop-blur-md">
                         <div class="flex text-amber-500 dark:text-amber-400 text-xs gap-0.5">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                         </div>
                         <span class="text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">Top Rated Studio</span>
                         <span class="w-2 h-2 rounded-full bg-fiverr animate-ping"></span>
@@ -248,22 +244,19 @@
                     </div>
                 </div>
 
-                <!-- Hero Visual Card (Floating Showcase Style) -->
+                <!-- Hero Visual Card -->
                 <div class="lg:col-span-5 reveal delay-200">
                     <div class="bg-white dark:bg-[#18181b]/90 backdrop-blur-xl border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 shadow-2xl relative group animate-float hover:border-fiverr/40 transition-colors duration-500">
-                        
-                        <!-- Top Banner / Badge -->
                         <div class="absolute -top-3 right-6 bg-gradient-to-r from-fiverr to-emerald-500 text-white text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-lg shadow-fiverr/20">
                             Pro Verified
                         </div>
 
-                        <!-- Profile Header Inside Card -->
                         <div class="flex items-center gap-4 mb-6 pb-6 border-b border-zinc-200 dark:border-zinc-800/80">
                             <div class="relative">
                                 <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-fiverr to-emerald-300 p-0.5 shadow-lg shadow-fiverr/20">
-                                  <div class="w-full h-full bg-zinc-900 rounded-full overflow-hidden flex items-center justify-center">
-    <img src="logo.png" alt="Tosrec Studios Logo" class="w-full h-full object-cover">
-</div>
+                                    <div class="w-full h-full bg-zinc-900 rounded-full overflow-hidden flex items-center justify-center">
+                                        <img src="logo.png" alt="Tosrec Studios Logo" class="w-full h-full object-cover">
+                                    </div>
                                 </div>
                                 <span class="absolute bottom-0 right-0 w-4 h-4 bg-fiverr border-2 border-white dark:border-[#18181b] rounded-full"></span>
                             </div>
@@ -280,18 +273,16 @@
                             </div>
                         </div>
 
-                        <!-- Showcase Video Thumbnail Mock -->
-                      <!-- YouTube Embedded Video Player -->
-<div class="relative rounded-xl overflow-hidden mb-6 bg-zinc-950 aspect-video flex items-center justify-center border border-zinc-800 shadow-lg">
-    <iframe class="w-full h-full absolute inset-0" 
-        src="https://www.youtube.com/embed/2h8BZHtccXQ" 
-        title="Tosrec Studios Showreel" 
-        frameborder="0" 
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-        allowfullscreen>
-    </iframe>
-</div>
-                            <div class="absolute bottom-3 left-3 right-3 z-20 flex justify-between items-center text-xs text-zinc-300">
+                        <!-- YouTube Embedded Video Player -->
+                        <div class="relative rounded-xl overflow-hidden mb-6 bg-zinc-950 aspect-video flex items-center justify-center border border-zinc-800 shadow-lg">
+                            <iframe class="w-full h-full absolute inset-0" 
+                                src="https://www.youtube.com/embed/2h8BZHtccXQ" 
+                                title="Tosrec Studios Showreel" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                allowfullscreen>
+                            </iframe>
+                            <div class="bottom-3 left-3 right-3 z-20 flex justify-between items-center text-xs text-zinc-300 pointer-events-none absolute">
                                 <span class="bg-zinc-900/80 px-2.5 py-1 rounded-md backdrop-blur border border-zinc-800">Reel 2026.mp4</span>
                                 <span class="bg-fiverr/20 text-fiverr px-2.5 py-1 rounded-md backdrop-blur font-semibold border border-fiverr/20">4K Cinematic</span>
                             </div>
@@ -437,78 +428,70 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <!-- Portfolio Item 1 -->
-                <!-- Portfolio Item 1 with YouTube Embed -->
-<div class="premium-card group relative rounded-2xl overflow-hidden aspect-video bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-xl reveal delay-100">
-    <!-- আপনার ইউটিউব ভিডিও আইডি এখানে বসাবেন -->
-    <iframe class="w-full h-full absolute inset-0" 
-        src="https://www.youtube.com/embed/CYVEmIWXGuw" 
-        title="Swiss Alps Expedition Vlog" 
-        frameborder="0" 
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-        allowfullscreen>
-    </iframe>
-</div>
+                <div class="premium-card group relative rounded-2xl overflow-hidden aspect-video bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-xl reveal delay-100">
+                    <iframe class="w-full h-full absolute inset-0" 
+                        src="https://www.youtube.com/embed/CYVEmIWXGuw" 
+                        title="Travel Vlog Portfolio" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
 
                 <!-- Portfolio Item 2 -->
-                <!-- Portfolio Item 1 with YouTube Embed -->
-<div class="premium-card group relative rounded-2xl overflow-hidden aspect-video bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-xl reveal delay-100">
-    <!-- আপনার ইউটিউব ভিডিও আইডি এখানে বসাবেন -->
-    <iframe class="w-full h-full absolute inset-0" 
-        src="https://www.youtube.com/embed/8efveLZ3E24" 
-        title="Swiss Alps Expedition Vlog" 
-        frameborder="0" 
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-        allowfullscreen>
-    </iframe>
-</div>
-                 
-<!-- Portfolio Item 3 -->
-<div class="premium-card group relative rounded-2xl overflow-hidden aspect-video bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-xl reveal delay-100">
-    <!--yt adeola patronne -->
-    <iframe class="w-full h-full absolute inset-0" 
-        src="https://www.youtube.com/embed/PBOP0MI-NnQ"
-        title="Adeola Patronne Video" 
-        frameborder="0" 
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-        allowfullscreen>
-    </iframe>
-</div>
+                <div class="premium-card group relative rounded-2xl overflow-hidden aspect-video bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-xl reveal delay-100">
+                    <iframe class="w-full h-full absolute inset-0" 
+                        src="https://www.youtube.com/embed/8efveLZ3E24" 
+                        title="Mountain Expedition Edit" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
                 <!-- Portfolio Item 3 -->
-               <!-- Portfolio Item 1 with YouTube Embed -->
-<div class="premium-card group relative rounded-2xl overflow-hidden aspect-video bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-xl reveal delay-100">
-    <!-- আপনার ইউটিউব ভিডিও আইডি এখানে বসাবেন -->
-    <iframe class="w-full h-full absolute inset-0" 
-        src="https://www.youtube.com/embed/ChxDEAN8EtY" 
-        title="Swiss Alps Expedition Vlog" 
-        frameborder="0" 
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-        allowfullscreen>
-    </iframe>
-</div>
-                 <!-- Portfolio Item 4 -->
-               <!-- Portfolio Item 1 with YouTube Embed -->
-<div class="premium-card group relative rounded-2xl overflow-hidden aspect-video bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-xl reveal delay-100">
-    <!-- আপনার ইউটিউব ভিডিও আইডি এখানে বসাবেন -->
-    <iframe class="w-full h-full absolute inset-0" 
-        src="https://www.youtube.com/embed/qs_7izUEByQ" 
-        title="Swiss Alps Expedition Vlog" 
-        frameborder="0" 
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-        allowfullscreen>
-    </iframe>
-</div>
-                 <!-- Portfolio Item 5 -->
-               <!-- Portfolio Item 1 with YouTube Embed -->
-<div class="premium-card group relative rounded-2xl overflow-hidden aspect-video bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-xl reveal delay-100">
-    <!-- আপনার ইউটিউব ভিডিও আইডি এখানে বসাবেন -->
-    <iframe class="w-full h-full absolute inset-0" 
-        src="https://www.youtube.com/embed/0M0vdaAvFuI" 
-        title="Swiss Alps Expedition Vlog" 
-        frameborder="0" 
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-        allowfullscreen>
-    </iframe>
-</div>
+                <div class="premium-card group relative rounded-2xl overflow-hidden aspect-video bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-xl reveal delay-100">
+                    <iframe class="w-full h-full absolute inset-0" 
+                        src="https://www.youtube.com/embed/PBOP0MI-NnQ"
+                        title="Adeola Patronne Video" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <!-- Portfolio Item 4 -->
+                <div class="premium-card group relative rounded-2xl overflow-hidden aspect-video bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-xl reveal delay-100">
+                    <iframe class="w-full h-full absolute inset-0" 
+                        src="https://www.youtube.com/embed/ChxDEAN8EtY" 
+                        title="Cinematic Showcase" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <!-- Portfolio Item 5 -->
+                <div class="premium-card group relative rounded-2xl overflow-hidden aspect-video bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-xl reveal delay-100">
+                    <iframe class="w-full h-full absolute inset-0" 
+                        src="https://www.youtube.com/embed/qs_7izUEByQ" 
+                        title="Commercial Story Edit" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <!-- Portfolio Item 6 -->
+                <div class="premium-card group relative rounded-2xl overflow-hidden aspect-video bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-xl reveal delay-100">
+                    <iframe class="w-full h-full absolute inset-0" 
+                        src="https://www.youtube.com/embed/0M0vdaAvFuI" 
+                        title="Creator Content Edit" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
             </div>
         </div>
     </section>
@@ -546,64 +529,65 @@
                     </div>
                 </div>
 
-                <!-- Tools & Software Stack Card -->
-                <div class="lg:col-span-6 reveal delay-200" id="skills-container">
+                <!-- Premium Tool Stack Icons Card (No Percentages) -->
+                <div class="lg:col-span-6 reveal delay-200">
                     <div class="premium-card bg-white dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 rounded-2xl p-8 space-y-6 shadow-xl">
-                        <h3 class="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
-                            <i class="fas fa-tools text-fiverr"></i> Industry-Standard Tool Stack
-                        </h3>
-                        <p class="text-xs text-zinc-500 dark:text-zinc-400">We utilize the absolute best software and hardware workflows in the industry to ensure pristine 4K/8K rendering and color accuracy.</p>
+                        <div>
+                            <h3 class="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+                                <i class="fas fa-layer-group text-fiverr"></i> Creative Tool Stack
+                            </h3>
+                            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
+                                Industry-standard editing, grading, motion, and sound tools powering every frame.
+                            </p>
+                        </div>
 
-                        <div class="space-y-4">
-                            <!-- Tool 1 -->
-                            <div>
-                                <div class="flex justify-between text-sm font-semibold mb-1.5">
-                                    <span class="text-zinc-700 dark:text-zinc-200"><i class="fab fa-adobe text-red-500 mr-2"></i> Adobe Premiere Pro</span>
-                                    <span class="text-fiverr">Expert (100%)</span>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                            <!-- Premiere Pro -->
+                            <div class="group/tool bg-zinc-50 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 hover:border-red-500/50 rounded-xl p-4 flex flex-col items-center text-center gap-3 transition-all duration-300 hover:-translate-y-1 shadow-sm">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-500/20 to-red-600/10 border border-red-500/30 flex items-center justify-center text-red-500 text-xl font-extrabold group-hover/tool:scale-110 transition-transform">
+                                    Pr
                                 </div>
-                                <div class="w-full bg-zinc-100 dark:bg-zinc-900 h-2.5 rounded-full overflow-hidden p-0.5 border border-zinc-200 dark:border-zinc-800">
-                                    <div class="skill-bar bg-gradient-to-r from-fiverr to-emerald-400 h-full rounded-full" data-width="100%"></div>
-                                </div>
+                                <span class="text-xs font-bold text-zinc-800 dark:text-zinc-200">Adobe Premiere Pro</span>
                             </div>
-                            <!-- Tool 2 -->
-                            <div>
-                                <div class="flex justify-between text-sm font-semibold mb-1.5">
-                                    <span class="text-zinc-700 dark:text-zinc-200"><i class="fas fa-film text-amber-500 mr-2"></i> color grading with DaVinci Resolve Studio</span>
-                                    <span class="text-fiverr">Expert (100%)</span>
+
+                            <!-- DaVinci Resolve -->
+                            <div class="group/tool bg-zinc-50 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 hover:border-amber-500/50 rounded-xl p-4 flex flex-col items-center text-center gap-3 transition-all duration-300 hover:-translate-y-1 shadow-sm">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500/20 via-rose-500/15 to-sky-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400 text-xl group-hover/tool:scale-110 transition-transform">
+                                    <i class="fas fa-film"></i>
                                 </div>
-                                <div class="w-full bg-zinc-100 dark:bg-zinc-900 h-2.5 rounded-full overflow-hidden p-0.5 border border-zinc-200 dark:border-zinc-800">
-                                    <div class="skill-bar bg-gradient-to-r from-fiverr to-emerald-400 h-full rounded-full" data-width="100%"></div>
-                                </div>
+                                <span class="text-xs font-bold text-zinc-800 dark:text-zinc-200">DaVinci Resolve</span>
                             </div>
-                            <!-- Tool 3 -->
-                            <div>
-                                <div class="flex justify-between text-sm font-semibold mb-1.5">
-                                    <span class="text-zinc-700 dark:text-zinc-200"><i class="fab fa-adobe text-purple-500 mr-2"></i> Adobe After Effects</span>
-                                    <span class="text-fiverr">Advanced (95%)</span>
+
+                            <!-- After Effects -->
+                            <div class="group/tool bg-zinc-50 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 hover:border-purple-500/50 rounded-xl p-4 flex flex-col items-center text-center gap-3 transition-all duration-300 hover:-translate-y-1 shadow-sm">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500/20 to-indigo-600/10 border border-purple-500/30 flex items-center justify-center text-purple-400 text-xl font-extrabold group-hover/tool:scale-110 transition-transform">
+                                    Ae
                                 </div>
-                                <div class="w-full bg-zinc-100 dark:bg-zinc-900 h-2.5 rounded-full overflow-hidden p-0.5 border border-zinc-200 dark:border-zinc-800">
-                                    <div class="skill-bar bg-gradient-to-r from-fiverr to-emerald-400 h-full rounded-full" data-width="95%"></div>
-                                </div>
+                                <span class="text-xs font-bold text-zinc-800 dark:text-zinc-200">After Effects</span>
                             </div>
-                            <!-- Tool 4 -->
-                            <div>
-                                <div class="flex justify-between text-sm font-semibold mb-1.5">
-                                    <span class="text-zinc-700 dark:text-zinc-200"><i class="fab fa-adobe text-purple-500 mr-2"></i> Sound Design</span>
-                                    <span class="text-fiverr">Advanced (100%)</span>
+
+                            <!-- Sound Design -->
+                            <div class="group/tool bg-zinc-50 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 hover:border-fiverr/50 rounded-xl p-4 flex flex-col items-center text-center gap-3 transition-all duration-300 hover:-translate-y-1 shadow-sm">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-fiverr/20 to-emerald-500/10 border border-fiverr/30 flex items-center justify-center text-fiverr text-xl group-hover/tool:scale-110 transition-transform">
+                                    <i class="fas fa-wave-square"></i>
                                 </div>
-                                <div class="w-full bg-zinc-100 dark:bg-zinc-900 h-2.5 rounded-full overflow-hidden p-0.5 border border-zinc-200 dark:border-zinc-800">
-                                    <div class="skill-bar bg-gradient-to-r from-fiverr to-emerald-400 h-full rounded-full" data-width="100%"></div>
-                                </div>
+                                <span class="text-xs font-bold text-zinc-800 dark:text-zinc-200">Sound Design</span>
                             </div>
-                            <!-- Tool 5 -->
-                            <div>
-                                <div class="flex justify-between text-sm font-semibold mb-1.5">
-                                    <span class="text-zinc-700 dark:text-zinc-200"><i class="fas fa-desktop text-emerald-400 mr-2"></i> CapCut PC</span>
-                                    <span class="text-fiverr">Expert (96%)</span>
+
+                            <!-- CapCut PC -->
+                            <div class="group/tool bg-zinc-50 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 hover:border-teal-400/50 rounded-xl p-4 flex flex-col items-center text-center gap-3 transition-all duration-300 hover:-translate-y-1 shadow-sm">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-400/20 to-cyan-500/10 border border-teal-400/30 flex items-center justify-center text-teal-400 text-xl group-hover/tool:scale-110 transition-transform">
+                                    <i class="fas fa-cut"></i>
                                 </div>
-                                <div class="w-full bg-zinc-100 dark:bg-zinc-900 h-2.5 rounded-full overflow-hidden p-0.5 border border-zinc-200 dark:border-zinc-800">
-                                    <div class="skill-bar bg-gradient-to-r from-fiverr to-emerald-400 h-full rounded-full" data-width="96%"></div>
+                                <span class="text-xs font-bold text-zinc-800 dark:text-zinc-200">CapCut PC</span>
+                            </div>
+
+                            <!-- Color & Motion Suite -->
+                            <div class="group/tool bg-zinc-50 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 hover:border-sky-400/50 rounded-xl p-4 flex flex-col items-center text-center gap-3 transition-all duration-300 hover:-translate-y-1 shadow-sm">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-sky-500/20 to-blue-600/10 border border-sky-500/30 flex items-center justify-center text-sky-400 text-xl group-hover/tool:scale-110 transition-transform">
+                                    <i class="fas fa-wand-magic-sparkles"></i>
                                 </div>
+                                <span class="text-xs font-bold text-zinc-800 dark:text-zinc-200">Motion & VFX</span>
                             </div>
                         </div>
 
@@ -617,76 +601,241 @@
         </div>
     </section>
 
-    <!-- Testimonials / Client Feedback -->
+    <!-- Testimonials / Client Feedback Section -->
     <section id="testimonials" class="py-24 bg-white dark:bg-[#121216] border-t border-b border-zinc-200 dark:border-zinc-800/60">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Moving Brands, Industries, YouTubers & Pages Strip (Above Reviews) -->
+            <div class="mb-20 reveal">
+                <div class="text-center mb-8">
+                    <span class="text-fiverr text-xs font-bold uppercase tracking-widest bg-fiverr/10 px-3.5 py-1.5 rounded-full border border-fiverr/20">Trusted Collaborations</span>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-white mt-3">
+                        Brands, Industries, YouTubers & Pages We’ve Worked With
+                    </h3>
+                </div>
+
+                <div class="marquee-wrapper relative overflow-hidden py-3 rounded-2xl bg-zinc-50 dark:bg-[#18181b]/70 border border-zinc-200 dark:border-zinc-800">
+                    <!-- Left & Right Fade Edges -->
+                    <div class="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-zinc-50 dark:from-[#18181b] to-transparent z-10"></div>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-zinc-50 dark:from-[#18181b] to-transparent z-10"></div>
+
+                    <div class="marquee-track flex w-max gap-5 animate-marquee">
+                        <!-- Group 1 -->
+                        <div class="flex items-center gap-5 shrink-0">
+                            <div class="flex items-center gap-3 px-5 py-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm">
+                                <span class="w-9 h-9 rounded-lg bg-red-600 text-white font-black text-base flex items-center justify-center shadow">H</span>
+                                <div>
+                                    <div class="text-sm font-extrabold text-zinc-900 dark:text-white">Honda</div>
+                                    <div class="text-[11px] text-zinc-500">Automotive Brand</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3 px-5 py-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm">
+                                <span class="w-9 h-9 rounded-lg bg-rose-500/15 text-rose-500 flex items-center justify-center text-base"><i class="fab fa-youtube"></i></span>
+                                <div>
+                                    <div class="text-sm font-bold text-zinc-900 dark:text-white">Adeola Patronne</div>
+                                    <div class="text-[11px] text-zinc-500">YouTube Creator</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3 px-5 py-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm">
+                                <span class="w-9 h-9 rounded-lg bg-fiverr/15 text-fiverr flex items-center justify-center text-base"><i class="fas fa-plane-departure"></i></span>
+                                <div>
+                                    <div class="text-sm font-bold text-zinc-900 dark:text-white">Travel & Vlog Creators</div>
+                                    <div class="text-[11px] text-zinc-500">YouTube & Shorts</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3 px-5 py-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm">
+                                <span class="w-9 h-9 rounded-lg bg-sky-500/15 text-sky-500 flex items-center justify-center text-base"><i class="fas fa-building"></i></span>
+                                <div>
+                                    <div class="text-sm font-bold text-zinc-900 dark:text-white">Real Estate Pages</div>
+                                    <div class="text-[11px] text-zinc-500">Property & Tour Ads</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3 px-5 py-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm">
+                                <span class="w-9 h-9 rounded-lg bg-purple-500/15 text-purple-500 flex items-center justify-center text-base"><i class="fas fa-podcast"></i></span>
+                                <div>
+                                    <div class="text-sm font-bold text-zinc-900 dark:text-white">Podcast & Media Pages</div>
+                                    <div class="text-[11px] text-zinc-500">Reels & Clips</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3 px-5 py-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm">
+                                <span class="w-9 h-9 rounded-lg bg-amber-500/15 text-amber-500 flex items-center justify-center text-base"><i class="fas fa-briefcase"></i></span>
+                                <div>
+                                    <div class="text-sm font-bold text-zinc-900 dark:text-white">Commercial Brands</div>
+                                    <div class="text-[11px] text-zinc-500">Lifestyle & Promo</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Group 2 (Duplicate for Seamless Loop) -->
+                        <div class="flex items-center gap-5 shrink-0" aria-hidden="true">
+                            <div class="flex items-center gap-3 px-5 py-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm">
+                                <span class="w-9 h-9 rounded-lg bg-red-600 text-white font-black text-base flex items-center justify-center shadow">H</span>
+                                <div>
+                                    <div class="text-sm font-extrabold text-zinc-900 dark:text-white">Honda</div>
+                                    <div class="text-[11px] text-zinc-500">Automotive Brand</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3 px-5 py-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm">
+                                <span class="w-9 h-9 rounded-lg bg-rose-500/15 text-rose-500 flex items-center justify-center text-base"><i class="fab fa-youtube"></i></span>
+                                <div>
+                                    <div class="text-sm font-bold text-zinc-900 dark:text-white">Adeola Patronne</div>
+                                    <div class="text-[11px] text-zinc-500">YouTube Creator</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3 px-5 py-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm">
+                                <span class="w-9 h-9 rounded-lg bg-fiverr/15 text-fiverr flex items-center justify-center text-base"><i class="fas fa-plane-departure"></i></span>
+                                <div>
+                                    <div class="text-sm font-bold text-zinc-900 dark:text-white">Travel & Vlog Creators</div>
+                                    <div class="text-[11px] text-zinc-500">YouTube & Shorts</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3 px-5 py-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm">
+                                <span class="w-9 h-9 rounded-lg bg-sky-500/15 text-sky-500 flex items-center justify-center text-base"><i class="fas fa-building"></i></span>
+                                <div>
+                                    <div class="text-sm font-bold text-zinc-900 dark:text-white">Real Estate Pages</div>
+                                    <div class="text-[11px] text-zinc-500">Property & Tour Ads</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3 px-5 py-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm">
+                                <span class="w-9 h-9 rounded-lg bg-purple-500/15 text-purple-500 flex items-center justify-center text-base"><i class="fas fa-podcast"></i></span>
+                                <div>
+                                    <div class="text-sm font-bold text-zinc-900 dark:text-white">Podcast & Media Pages</div>
+                                    <div class="text-[11px] text-zinc-500">Reels & Clips</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3 px-5 py-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm">
+                                <span class="w-9 h-9 rounded-lg bg-amber-500/15 text-amber-500 flex items-center justify-center text-base"><i class="fas fa-briefcase"></i></span>
+                                <div>
+                                    <div class="text-sm font-bold text-zinc-900 dark:text-white">Commercial Brands</div>
+                                    <div class="text-[11px] text-zinc-500">Lifestyle & Promo</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reviews Header -->
             <div class="text-center max-w-3xl mx-auto mb-16 reveal">
                 <span class="text-fiverr text-xs font-bold uppercase tracking-widest bg-fiverr/10 px-3.5 py-1.5 rounded-full border border-fiverr/20">Client Feedback</span>
                 <h2 class="text-3xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white mt-4">What Our Clients Say</h2>
-                <p class="text-zinc-600 dark:text-zinc-400 mt-3 text-sm sm:text-base">Read authentic reviews from creators and brands who partnered with Tosrec Studios.</p>
+                <p class="text-zinc-600 dark:text-zinc-400 mt-3 text-sm sm:text-base">Verified client reviews from recent video editing collaborations.</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Testimonial 1 -->
-                <div class="premium-card bg-zinc-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 p-8 rounded-2xl flex flex-col justify-between relative reveal delay-100 shadow-sm dark:shadow-none">
+            <!-- Original Reviews Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Review 1: brandomInguez -->
+                <div class="premium-card bg-zinc-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 p-7 rounded-2xl flex flex-col justify-between relative reveal delay-100 shadow-sm dark:shadow-none">
                     <div>
-                        <div class="flex text-amber-500 dark:text-amber-400 text-sm gap-1 mb-4">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div>
+                                <h4 class="font-bold text-zinc-900 dark:text-white text-base">brandomInguez</h4>
+                                <span class="text-xs text-zinc-500">United States · 2 months ago</span>
+                            </div>
+                            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-fiverr/15 text-fiverr border border-fiverr/30 shrink-0">
+                                Ongoing collaboration
+                            </span>
                         </div>
-                        <p class="text-zinc-700 dark:text-zinc-300 text-sm italic leading-relaxed">
-                            "Tosrec Studios completely transformed my travel channel. Their cinematic color grading and storytelling pacing boosted my viewer retention by 45%. Absolute professionals!"
+                        <div class="flex items-center gap-1.5 text-amber-500 dark:text-amber-400 text-sm mb-3">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span class="font-bold text-zinc-900 dark:text-white ml-1">5</span>
+                        </div>
+                        <p class="text-zinc-700 dark:text-zinc-300 text-sm leading-relaxed">
+                            "I would highly recommend working with Makin for video editing projects. This was my first attempt making a vlog and I had nothing to base it off of. Makin was up for the challenge and gladly took it on. He was very great at communication through the whole project. He helped guide the process and gave..."
                         </p>
                     </div>
-                    <div class="mt-8 pt-4 border-t border-zinc-200 dark:border-zinc-800 flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-full bg-zinc-200 dark:bg-zinc-800 flex items-center justify-center font-bold text-fiverr border border-zinc-300 dark:border-zinc-700">
-                            JD
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-zinc-900 dark:text-white text-sm">Jonathan Davis</h4>
-                            <span class="text-xs text-zinc-500">Travel YouTuber (150k Subs)</span>
-                        </div>
+                    <div class="mt-6 pt-4 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+                        <span>Price: <strong class="text-zinc-800 dark:text-zinc-200">US$100–US$200</strong></span>
+                        <span>Duration: <strong class="text-zinc-800 dark:text-zinc-200">8 days</strong></span>
                     </div>
                 </div>
 
-                <!-- Testimonial 2 -->
-                <div class="premium-card bg-zinc-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 p-8 rounded-2xl flex flex-col justify-between relative reveal delay-200 shadow-sm dark:shadow-none">
+                <!-- Review 2: monstermav -->
+                <div class="premium-card bg-zinc-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 p-7 rounded-2xl flex flex-col justify-between relative reveal delay-200 shadow-sm dark:shadow-none">
                     <div>
-                        <div class="flex text-amber-500 dark:text-amber-400 text-sm gap-1 mb-4">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-orange-500/20 text-orange-400 font-bold flex items-center justify-center border border-orange-500/30">
+                                    M
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-zinc-900 dark:text-white text-base">monstermav</h4>
+                                    <span class="text-xs text-zinc-500">United States · 2 weeks ago</span>
+                                </div>
+                            </div>
                         </div>
-                        <p class="text-zinc-700 dark:text-zinc-300 text-sm italic leading-relaxed">
-                            "Working with Makin and the Tosrec team was seamless. The reels they edited for our real estate listings generated massive engagement and inquiries. Will hire again!"
+                        <div class="flex items-center gap-1.5 text-amber-500 dark:text-amber-400 text-sm mb-3">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span class="font-bold text-zinc-900 dark:text-white ml-1">5</span>
+                        </div>
+                        <p class="text-zinc-700 dark:text-zinc-300 text-sm leading-relaxed">
+                            "He Really went above and beyond, I really diddnt give him any guidance and he already knew what to do"
                         </p>
                     </div>
-                    <div class="mt-8 pt-4 border-t border-zinc-200 dark:border-zinc-800 flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-full bg-zinc-200 dark:bg-zinc-800 flex items-center justify-center font-bold text-fiverr border border-zinc-300 dark:border-zinc-700">
-                            SR
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-zinc-900 dark:text-white text-sm">Sophia Roberts</h4>
-                            <span class="text-xs text-zinc-500">Real Estate Agency Director</span>
-                        </div>
+                    <div class="mt-6 pt-4 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+                        <span>Price: <strong class="text-zinc-800 dark:text-zinc-200">US$200–US$400</strong></span>
+                        <span>Duration: <strong class="text-zinc-800 dark:text-zinc-200">12 days</strong></span>
                     </div>
                 </div>
 
-                <!-- Testimonial 3 -->
-                <div class="premium-card bg-zinc-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 p-8 rounded-2xl flex flex-col justify-between relative reveal delay-300 shadow-sm dark:shadow-none">
+                <!-- Review 3: tanvir1619 -->
+                <div class="premium-card bg-zinc-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 p-7 rounded-2xl flex flex-col justify-between relative reveal delay-100 shadow-sm dark:shadow-none">
                     <div>
-                        <div class="flex text-amber-500 dark:text-amber-400 text-sm gap-1 mb-4">
-                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div>
+                                <h4 class="font-bold text-zinc-900 dark:text-white text-base">tanvir1619</h4>
+                                <span class="text-xs text-zinc-500">Spain · 4 months ago</span>
+                            </div>
                         </div>
-                        <p class="text-zinc-700 dark:text-zinc-300 text-sm italic leading-relaxed">
-                            "The turnaround time was lightning fast, and the quality surpassed my expectations. If you need clean cuts, sound effects, and professional color, look no further."
+                        <div class="flex items-center gap-1.5 text-amber-500 dark:text-amber-400 text-sm mb-3">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span class="font-bold text-zinc-900 dark:text-white ml-1">5</span>
+                        </div>
+                        <p class="text-zinc-700 dark:text-zinc-300 text-sm leading-relaxed">
+                            "I’m really happy with the final result. The editor did a great job and was very patient with all the changes and revisions I requested throughout the process. He followed my instructions carefully, fixed the things I pointed out, and made the final video much better. Communication was also good, and..."
                         </p>
                     </div>
-                    <div class="mt-8 pt-4 border-t border-zinc-200 dark:border-zinc-800 flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-full bg-zinc-200 dark:bg-zinc-800 flex items-center justify-center font-bold text-fiverr border border-zinc-300 dark:border-zinc-700">
-                            AL
+                    <div class="mt-6 pt-4 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+                        <span>Price: <strong class="text-zinc-800 dark:text-zinc-200">US$100–US$200</strong></span>
+                        <span>Duration: <strong class="text-zinc-800 dark:text-zinc-200">7 days</strong></span>
+                    </div>
+                </div>
+
+                <!-- Review 4: egarclanunez -->
+                <div class="premium-card bg-zinc-50 dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 p-7 rounded-2xl flex flex-col justify-between relative reveal delay-200 shadow-sm dark:shadow-none">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-pink-500/20 text-pink-400 font-bold flex items-center justify-center border border-pink-500/30">
+                                    E
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-zinc-900 dark:text-white text-base">egarclanunez</h4>
+                                    <span class="text-xs text-zinc-500">Spain · 6 months ago</span>
+                                </div>
+                            </div>
                         </div>
-                        <div>
-                            <h4 class="font-bold text-zinc-900 dark:text-white text-sm">Alex Lin</h4>
-                            <span class="text-xs text-zinc-500">Podcast & Shorts Creator</span>
+                        <div class="flex items-center gap-1.5 text-amber-500 dark:text-amber-400 text-sm mb-3">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span class="font-bold text-zinc-900 dark:text-white ml-1">5</span>
                         </div>
+                        <p class="text-zinc-700 dark:text-zinc-300 text-sm leading-relaxed">
+                            "Great job. Highly recommended, meeting all deadlines and helping with everything needed. I will definitely work with them again."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+                        <span>Price: <strong class="text-zinc-800 dark:text-zinc-200">US$50</strong></span>
+                        <span>Duration: <strong class="text-zinc-800 dark:text-zinc-200">6 days</strong></span>
                     </div>
                 </div>
             </div>
@@ -697,7 +846,6 @@
     <section id="contact" class="py-24 bg-zinc-50 dark:bg-[#0e0e10] relative">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="bg-white dark:bg-[#18181b]/90 backdrop-blur-xl border border-zinc-200 dark:border-zinc-800 rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden reveal">
-                <!-- Background ambient light -->
                 <div class="absolute -top-24 -right-24 w-80 h-80 bg-fiverr/15 rounded-full blur-[100px] pointer-events-none animate-pulse-glow"></div>
                 <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-emerald-500/10 rounded-full blur-[100px] pointer-events-none animate-pulse-glow" style="animation-delay: 2s;"></div>
                 
@@ -708,7 +856,7 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch relative z-10">
-                    <!-- Direct WhatsApp Option with Hover Number Reveal -->
+                    <!-- Direct WhatsApp Option -->
                     <div class="premium-card bg-zinc-50 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 p-8 rounded-2xl flex flex-col justify-between text-center group shadow-sm dark:shadow-none">
                         <div>
                             <div class="w-16 h-16 rounded-2xl bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700/60 text-fiverr flex items-center justify-center text-3xl mb-5 mx-auto group-hover:scale-110 group-hover:bg-fiverr group-hover:text-white transition-all duration-300 shadow-lg">
@@ -738,7 +886,6 @@
                             <h3 class="text-xl font-bold text-zinc-900 dark:text-white">Email Us Directly</h3>
                             <p class="text-zinc-500 dark:text-zinc-400 text-xs mt-1.5">Choose department & open directly in any inbox</p>
 
-                            <!-- Interactive Department Selector Pills -->
                             <div class="grid grid-cols-2 gap-2.5 mt-5 bg-zinc-200/60 dark:bg-zinc-950/80 p-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800/80">
                                 <button type="button" onclick="selectEmailDept('contact@tosrec.com', 'General / Business Inquiry')" id="dept-general" class="email-dept-btn active-dept py-2 px-3 rounded-lg text-xs font-semibold transition-all duration-200 bg-fiverr text-white shadow">
                                     General / Business
@@ -748,7 +895,6 @@
                                 </button>
                             </div>
 
-                            <!-- Selected Email Display + Quick Copy -->
                             <div class="mt-3 flex items-center justify-between bg-white dark:bg-[#18181b] border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-2.5">
                                 <div class="flex items-center gap-2 text-xs text-zinc-700 dark:text-zinc-300 truncate">
                                     <span class="w-2 h-2 rounded-full bg-fiverr shrink-0"></span>
@@ -761,15 +907,12 @@
                             </div>
                         </div>
 
-                        <!-- Direct Inbox Launchers -->
                         <div class="mt-6 w-full space-y-2.5">
-                            <!-- Primary Default Mail App Button (Works on Mobile & Desktop) -->
                             <a id="mailto-link" href="mailto:contact@tosrec.com?subject=General%20%2F%20Business%20Inquiry%20-%20Tosrec%20Studios" class="btn-shimmer w-full flex items-center justify-center gap-2.5 bg-fiverr hover:bg-fiverr-dark text-white font-semibold py-3.5 px-6 rounded-xl text-sm shadow-lg shadow-fiverr/20 transition-all duration-300 active:scale-95">
                                 <i class="fas fa-envelope-open-text"></i>
                                 <span>Open Default Mail App</span>
                             </a>
 
-                            <!-- Webmail Direct Shortcuts (Gmail, Outlook, Yahoo) -->
                             <div class="pt-1">
                                 <span class="block text-[11px] text-zinc-400 dark:text-zinc-500 uppercase tracking-wider font-semibold mb-2">Or compose directly in webmail:</span>
                                 <div class="grid grid-cols-3 gap-2">
@@ -820,9 +963,8 @@
         </div>
     </footer>
 
-    <!-- Vanilla JavaScript for Interactivity & Premium Animations -->
+    <!-- Vanilla JavaScript -->
     <script>
-        // 1. Mobile menu toggle
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
         
@@ -836,7 +978,6 @@
             });
         });
 
-        // 2. WhatsApp button hover interaction to reveal phone number
         function bindWhatsappHover(btnId, textId) {
             const btn = document.getElementById(btnId);
             const txt = document.getElementById(textId);
@@ -852,13 +993,11 @@
         bindWhatsappHover('whatsapp-btn', 'whatsapp-btn-text');
         bindWhatsappHover('hero-whatsapp-btn', 'hero-whatsapp-btn-text');
 
-        // 3. Multi-Inbox Email Department Switcher & Direct Links
         let currentEmail = 'contact@tosrec.com';
         function selectEmailDept(email, subjectTitle) {
             currentEmail = email;
             document.getElementById('selected-email-display').textContent = email;
 
-            // Toggle active button style
             const generalBtn = document.getElementById('dept-general');
             const supportBtn = document.getElementById('dept-support');
 
@@ -870,7 +1009,6 @@
                 generalBtn.className = 'email-dept-btn py-2 px-3 rounded-lg text-xs font-semibold transition-all duration-200 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white';
             }
 
-            // Update all inbox links dynamically
             const encodedSubject = encodeURIComponent(subjectTitle + ' - Tosrec Studios');
             document.getElementById('mailto-link').href = `mailto:${email}?subject=${encodedSubject}`;
             document.getElementById('gmail-link').href = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${encodedSubject}`;
@@ -878,7 +1016,6 @@
             document.getElementById('yahoo-link').href = `https://compose.mail.yahoo.com/?to=${email}&subj=${encodedSubject}`;
         }
 
-        // 4. One-Click Email Copy Function
         function copySelectedEmail() {
             const btnText = document.getElementById('copy-btn-text');
             const copyIcon = document.getElementById('copy-icon');
@@ -903,11 +1040,8 @@
             }, 2500);
         }
 
-        // 5. Intersection Observer for Scroll Reveal & Skill Bar Animations
         document.addEventListener('DOMContentLoaded', () => {
             const revealElements = document.querySelectorAll('.reveal');
-            const skillBars = document.querySelectorAll('.skill-bar');
-
             const revealObserver = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
@@ -918,28 +1052,12 @@
             }, { threshold: 0.12 });
 
             revealElements.forEach(el => revealObserver.observe(el));
-
-            const skillObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        skillBars.forEach(bar => {
-                            bar.style.width = bar.getAttribute('data-width');
-                        });
-                        skillObserver.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.3 });
-
-            const skillsContainer = document.getElementById('skills-container');
-            if (skillsContainer) skillObserver.observe(skillsContainer);
         });
 
-        // 6. Dark & Light Mode Toggle Logic
         const themeToggleBtn = document.getElementById('theme-toggle');
         const themeIcon = document.getElementById('theme-icon');
         const htmlElement = document.documentElement;
 
-        // On page load check saved theme
         if (localStorage.getItem('theme') === 'light') {
             htmlElement.classList.remove('dark');
             if (themeIcon) themeIcon.className = 'fas fa-moon text-zinc-500 dark:text-zinc-400';
